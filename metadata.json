@@ -1,0 +1,6 @@
+{
+  "name": "Pena Branca Barbearia",
+  "description": "Site oficial da Pena Branca Barbearia em Vila Nova, Joinville - SC. Agendamento de cortes, barbas e clube de benefícios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

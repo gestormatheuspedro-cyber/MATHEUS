@@ -5,6 +5,7 @@ import {
   Instagram, Facebook, Award, Shield, Coffee, Users, Sparkles, Filter, Zap
 } from 'lucide-react';
 import { BarbersCarousel } from './components/BarbersCarousel';
+import logoImg from './assets/images/pb_logo_1786578642268.jpg';
 
 // Data Types
 interface Service {
@@ -357,7 +358,7 @@ export default function App() {
           <div className="header-in">
             <a href="#" className="header-logo" aria-label="Pena Branca Barbearia">
               <img 
-                src="/media/logo.jpg" 
+                src={logoImg} 
                 alt="Logo Pena Branca Barbearia" 
                 width={160} 
                 height={48} 
@@ -1192,7 +1193,7 @@ export default function App() {
             <div className="footer-brand">
               <a href="#" className="footer-logo">
                 <img 
-                  src="/media/logo.jpg" 
+                  src={logoImg} 
                   alt="Logo Pena Branca" 
                   loading="lazy"
                   decoding="async"

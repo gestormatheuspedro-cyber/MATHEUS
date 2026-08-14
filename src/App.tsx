@@ -226,6 +226,7 @@ export default function App() {
   
   // Video Player State
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isStarted, setIsStarted] = useState(false);
   const [videoProgress, setVideoProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState('0:00');
   const [duration, setDuration] = useState('0:00');
@@ -309,25 +310,54 @@ export default function App() {
     };
 
     setCurrentTime(formatTime(current));
-    if (!isNaN(dur)) setDuration(formatTime(dur));
+    if (!isNaN(dur) && dur > 1) setDuration(formatTime(dur));
   };
 
-  const togglePlayVideo = () => {
+  const handleLoadedMetadata = () => {
     if (!videoRef.current) return;
-    if (isPlaying) {
+    const dur = videoRef.current.duration;
+    if (!isNaN(dur) && dur > 0) {
+      const mins = Math.floor(dur / 60);
+      const s = Math.floor(dur % 60);
+      setDuration(`${mins}:${s < 10 ? '0' : ''}${s}`);
+    }
+  };
+
+  const togglePlayVideo = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      setIsStarted(true);
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch((err) => {
+            console.warn('Playback prevented by browser policy, retrying muted:', err);
+            if (videoRef.current) {
+              videoRef.current.muted = true;
+              setIsMuted(true);
+              videoRef.current.play()
+                .then(() => setIsPlaying(true))
+                .catch((e2) => {
+                  console.error('Video play error:', e2);
+                  setIsPlaying(false);
+                });
+            }
+          });
+      }
+    } else {
       videoRef.current.pause();
       setIsPlaying(false);
-    } else {
-      videoRef.current.play();
-      setIsPlaying(true);
     }
   };
 
   const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
     if (!videoRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const pos = (e.clientX - rect.left) / rect.width;
-    videoRef.current.currentTime = pos * (videoRef.current.duration || 0);
+    videoRef.current.currentTime = Math.max(0, Math.min(pos * (videoRef.current.duration || 0), videoRef.current.duration || 0));
   };
 
   const filteredCases = (selectedCategory === 'Todos' || selectedCategory === 'Google Drive') 
@@ -612,23 +642,33 @@ export default function App() {
           </div>
 
           <div className="video-box">
-            <div className={`video-frame ${isPlaying ? 'is-playing' : 'is-paused'}`}>
+            <div className={`video-frame ${isPlaying ? 'is-playing' : isStarted ? 'is-paused is-started' : 'is-paused'}`}>
               <video 
                 ref={videoRef}
                 className="video-el"
+                src="/media/video/hero-showcase.mp4"
+                poster="/media/opt/barbeiro-chefe-1200.jpg"
                 onTimeUpdate={handleTimeUpdate}
+                onLoadedMetadata={handleLoadedMetadata}
+                onPlay={() => { setIsPlaying(true); setIsStarted(true); }}
+                onPause={() => setIsPlaying(false)}
+                onEnded={() => { setIsPlaying(false); setIsStarted(false); }}
                 onClick={togglePlayVideo}
-                poster="https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w800-rw"
                 preload="metadata"
                 playsInline
               >
                 <source src="/media/video/hero-showcase.mp4" type="video/mp4" />
-                <source src="https://drive.google.com/uc?export=download&id=14EZpRUTw7oGWxbw_5TOSRW3IwPpPC42j" type="video/mp4" />
                 Seu navegador não suporta a exibição deste vídeo.
               </video>
 
-              {!isPlaying && (
-                <div className="video-poster" onClick={togglePlayVideo}>
+              {!isStarted && (
+                <div 
+                  className="video-poster" 
+                  onClick={togglePlayVideo}
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Reproduzir vídeo da Barbearia Pena Branca"
+                >
                   <div className="video-play">
                     <Play className="w-8 h-8 fill-current ml-1" />
                   </div>
@@ -636,7 +676,12 @@ export default function App() {
               )}
 
               <div className="video-controls">
-                <button className="vc-btn" onClick={togglePlayVideo} title={isPlaying ? "Pausar" : "Reproduzir"}>
+                <button 
+                  className="vc-btn" 
+                  onClick={togglePlayVideo} 
+                  title={isPlaying ? "Pausar" : "Reproduzir"}
+                  aria-label={isPlaying ? "Pausar vídeo" : "Reproduzir vídeo"}
+                >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 </button>
 
@@ -648,13 +693,16 @@ export default function App() {
 
                 <button 
                   className="vc-btn" 
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     if (videoRef.current) {
-                      videoRef.current.muted = !isMuted;
-                      setIsMuted(!isMuted);
+                      const nextMuted = !videoRef.current.muted;
+                      videoRef.current.muted = nextMuted;
+                      setIsMuted(nextMuted);
                     }
                   }}
-                  title={isMuted ? "Ativar Áudio" : "Mudar Áudio"}
+                  title={isMuted ? "Ativar Áudio" : "Desativar Áudio"}
+                  aria-label={isMuted ? "Ativar áudio" : "Desativar áudio"}
                 >
                   {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>

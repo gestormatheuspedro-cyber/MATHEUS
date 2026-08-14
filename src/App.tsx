@@ -5,6 +5,7 @@ import {
   Instagram, Facebook, Award, Shield, Coffee, Users, Sparkles, Filter, Zap
 } from 'lucide-react';
 import { BarbersCarousel } from './components/BarbersCarousel';
+import { FloatingWhatsApp, WHATSAPP_CONFIG } from './components/FloatingWhatsApp';
 import logoImg from './assets/images/pb_logo_1786578642268.jpg';
 
 // Data Types
@@ -238,7 +239,7 @@ export default function App() {
     const message = serviceName
       ? `Olá! Gostaria de agendar o serviço *${serviceName}* na Pena Branca Barbearia.`
       : `Olá! Gostaria de agendar um horário na Pena Branca Barbearia.`;
-    window.open(`https://wa.me/5547999136449?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_CONFIG.phone}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   // Scroll detection
@@ -487,7 +488,7 @@ export default function App() {
             </div>
 
             <p className="hero-headline" data-r style={{ '--i': 4 } as React.CSSProperties}>
-              Chegou, cortou.
+              <span className="text-white">Chegou,</span> cortou.
             </p>
 
             <p className="hero-text" data-r style={{ '--i': 5 } as React.CSSProperties}>
@@ -709,98 +710,6 @@ export default function App() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* GOOGLE REVIEWS SECTION */}
-      <section className="section section-light" id="avaliacoes">
-        <div className="wrap">
-          <div className="sec-head center">
-            <div className="pill pill-solid">
-              <Star className="ic fill-[#0C0C0C]" />
-              <span>Satisfação Garantida</span>
-            </div>
-            <h2 className="sec-title title-dark">
-              Quem Vem, <span className="accent text-[#E5801B]">Recomenda</span>
-            </h2>
-            <p className="sec-sub sub-dark">
-              Veja o que nossos clientes dizem sobre o nosso trabalho e atendimento na Pena Branca Barbearia.
-            </p>
-          </div>
-
-          <div className="reviews-aggregate">
-            <div className="rev-score">
-              4.9
-              <span className="rev-star">★</span>
-            </div>
-            <div className="rev-meta">
-              <div className="rev-stars">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-[#FECD40] text-[#FECD40]" />
-                ))}
-              </div>
-              <div className="rev-count">
-                Com base em <strong>394 avaliações no Google</strong>
-              </div>
-            </div>
-          </div>
-
-          <div className="reviews-grid">
-            {REVIEWS.map(r => (
-              <div key={r.id} className="review-card">
-                <div className="review-stars">
-                  {[...Array(r.stars)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-[#FECD40] text-[#FECD40]" />
-                  ))}
-                </div>
-                <blockquote>{r.text}</blockquote>
-                <div className="review-author">
-                  <div className="ra-ic">{r.initials}</div>
-                  <div>
-                    <div>{r.author}</div>
-                    <div className="text-xs text-black/40 font-normal">{r.date}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            <div className="review-ghost">
-              <span className="rg-label">Sua opinião é importante</span>
-              <p className="rg-note">
-                Já visitou a Pena Branca? Deixe também sua avaliação no Google e nos ajude a evoluir sempre.
-              </p>
-              <a 
-                href="https://www.google.com/maps/place/Pena+Branca+Barbearia/@-26.2887965,-48.9161143,1315m/data=!3m1!1e3!4m8!3m7!1s0x94dea523914ecfb9:0x1e27f7e07a63aa7a!8m2!3d-26.2888013!4d-48.913534!9m1!1b1!16s%2Fg%2F11fz3ddpl8?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn-cta text-xs px-6 py-3"
-              >
-                Avaliar no Google
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TEAM SECTION */}
-      <section className="section section-dark" id="equipe">
-        <div className="wrap">
-          <div className="sec-head center">
-            <div className="pill">
-              <Users className="ic" />
-              <span>Nossa Equipe</span>
-            </div>
-            <h2 className="sec-title">
-              Nossos <span className="accent">Barbeiros</span>
-            </h2>
-            <p className="sec-sub">
-              Conheça os barbeiros da Pena Branca Barbearia. Clique ou passe o carrossel para agendar diretamente seu horário.
-            </p>
-          </div>
-
-          <BarbersCarousel 
-            onSelectBarber={(barberName) => handleDirectWhatsApp(`Agendamento com o barbeiro ${barberName}`)} 
-          />
         </div>
       </section>
 
@@ -1034,6 +943,98 @@ export default function App() {
         </div>
       </section>
 
+      {/* TEAM SECTION */}
+      <section className="section section-dark" id="equipe">
+        <div className="wrap">
+          <div className="sec-head center">
+            <div className="pill">
+              <Users className="ic" />
+              <span>Nossa Equipe</span>
+            </div>
+            <h2 className="sec-title">
+              Nossos <span className="accent">Barbeiros</span>
+            </h2>
+            <p className="sec-sub">
+              Conheça os barbeiros da Pena Branca Barbearia. Clique ou passe o carrossel para agendar diretamente seu horário.
+            </p>
+          </div>
+
+          <BarbersCarousel 
+            onSelectBarber={(barberName) => handleDirectWhatsApp(`Agendamento com o barbeiro ${barberName}`)} 
+          />
+        </div>
+      </section>
+
+      {/* GOOGLE REVIEWS SECTION */}
+      <section className="section section-light" id="avaliacoes">
+        <div className="wrap">
+          <div className="sec-head center">
+            <div className="pill pill-solid">
+              <Star className="ic fill-[#0C0C0C]" />
+              <span>Satisfação Garantida</span>
+            </div>
+            <h2 className="sec-title title-dark">
+              Quem Vem, <span className="accent text-[#E5801B]">Recomenda</span>
+            </h2>
+            <p className="sec-sub sub-dark">
+              Veja o que nossos clientes dizem sobre o nosso trabalho e atendimento na Pena Branca Barbearia.
+            </p>
+          </div>
+
+          <div className="reviews-aggregate">
+            <div className="rev-score">
+              4.9
+              <span className="rev-star">★</span>
+            </div>
+            <div className="rev-meta">
+              <div className="rev-stars">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 fill-[#FECD40] text-[#FECD40]" />
+                ))}
+              </div>
+              <div className="rev-count">
+                Com base em <strong>394 avaliações no Google</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="reviews-grid">
+            {REVIEWS.map(r => (
+              <div key={r.id} className="review-card">
+                <div className="review-stars">
+                  {[...Array(r.stars)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-[#FECD40] text-[#FECD40]" />
+                  ))}
+                </div>
+                <blockquote>{r.text}</blockquote>
+                <div className="review-author">
+                  <div className="ra-ic">{r.initials}</div>
+                  <div>
+                    <div>{r.author}</div>
+                    <div className="text-xs text-black/40 font-normal">{r.date}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            <div className="review-ghost">
+              <span className="rg-label">Sua opinião é importante</span>
+              <p className="rg-note">
+                Já visitou a Pena Branca? Deixe também sua avaliação no Google e nos ajude a evoluir sempre.
+              </p>
+              <a 
+                href="https://www.google.com/maps/place/Pena+Branca+Barbearia/@-26.2887965,-48.9161143,1315m/data=!3m1!1e3!4m8!3m7!1s0x94dea523914ecfb9:0x1e27f7e07a63aa7a!8m2!3d-26.2888013!4d-48.913534!9m1!1b1!16s%2Fg%2F11fz3ddpl8?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="btn-cta text-xs px-6 py-3"
+              >
+                Avaliar no Google
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* GALLERY / CASES SECTION */}
       <section className="section section-dark" id="galeria">
         <div className="wrap">
@@ -1148,7 +1149,7 @@ export default function App() {
                 <span className="block text-white/50 text-xs">Brasil</span>
               </address>
               <div className="location-phone my-4">
-                <a href="tel:+5547999136449" className="text-xl font-extrabold text-white hover:text-[#FECD40] transition-colors">(47) 99913-6449</a>
+                <a href={`tel:+${WHATSAPP_CONFIG.phone}`} className="text-xl font-extrabold text-white hover:text-[#FECD40] transition-colors">(47) 9659-7455</a>
               </div>
               
               <div className="text-sm text-white/70 space-y-1">
@@ -1184,7 +1185,7 @@ export default function App() {
                   <Facebook className="w-5 h-5 text-[#FECD40]" />
                 </a>
                 <a 
-                  href="https://wa.me/5547999136449?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Pena%20Branca%20Barbearia." 
+                  href={`https://wa.me/${WHATSAPP_CONFIG.phone}?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Pena%20Branca%20Barbearia.`} 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="social-btn" 
@@ -1302,7 +1303,7 @@ export default function App() {
                 <li className="font-bold text-white">Pena Branca Barbearia</li>
                 <li>R. Maria Santa Corrêa, 176 - Vila Nova</li>
                 <li>Joinville - SC, CEP 89237-390</li>
-                <li>(47) 99913-6449</li>
+                <li>(47) 9659-7455</li>
                 <li className="mt-2 text-[#FECD40] font-semibold">
                   <a 
                     href="https://www.google.com/maps/place/Pena+Branca+Barbearia/@-26.2888013,-48.913534,1315m/data=!3m2!1e3!4b1!4m6!3m5!1s0x94dea523914ecfb9:0x1e27f7e07a63aa7a!8m2!3d-26.2888013!4d-48.913534!16s%2Fg%2F11fz3ddpl8?entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
@@ -1326,15 +1327,8 @@ export default function App() {
         </div>
       </footer>
 
-      {/* FLOATING WHATSAPP BUTTON */}
-      <button 
-        onClick={() => handleDirectWhatsApp()} 
-        className="wa-float" 
-        title="Agendar no WhatsApp"
-        aria-label="Abrir agendamento direto pelo WhatsApp"
-      >
-        <MessageSquare className="w-8 h-8 fill-current" />
-      </button>
+      {/* BOTÃO FLUTUANTE DE WHATSAPP PERSONALIZADO DA BARBEARIA */}
+      <FloatingWhatsApp />
     </div>
   );
 }

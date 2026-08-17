@@ -454,16 +454,16 @@ export default function App() {
       <section className="hero is-loaded" id="home">
         <div className="hero-media">
           <img 
-            src="https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w1200-rw" 
-            srcSet="https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w400-rw 400w, https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w800-rw 800w, https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w1200-rw 1200w"
+            src="/media/hero-bg.jpg" 
+            srcSet="/media/opt/barbeiro-chefe-900.jpg 900w, /media/hero-bg.jpg 1200w"
             sizes="(max-width: 768px) 100vw, 50vw"
             width={1200}
             height={800}
             alt="Barbeiro chefe realizando um corte de cabelo na Pena Branca Barbearia" 
-            referrerPolicy="no-referrer"
             fetchPriority="high"
             decoding="sync"
             onError={(e) => {
+              e.currentTarget.srcset = "";
               e.currentTarget.src = "/media/hero-bg.jpg";
             }}
           />
@@ -746,9 +746,9 @@ export default function App() {
                     width={400}
                     height={210}
                     onError={(e) => {
-                      e.currentTarget.src = "https://lh3.googleusercontent.com/d/1FkrQjvwnOYX193Z6WnmsP4r4QHe97fxN=w800-rw";
+                      e.currentTarget.srcset = "";
+                      e.currentTarget.src = "/media/plans/plan_classico.jpg";
                     }}
-                    referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#17120D] via-[#17120D]/40 to-transparent" />
                   <span className="absolute top-4 left-4 px-3.5 py-1 bg-[#0A0705]/80 backdrop-blur-md border border-white/20 rounded-full text-xs font-bold uppercase tracking-wider text-white">
@@ -815,9 +815,9 @@ export default function App() {
                     width={400}
                     height={210}
                     onError={(e) => {
-                      e.currentTarget.src = "https://lh3.googleusercontent.com/d/1FkrQjvwnOYX193Z6WnmsP4r4QHe97fxN=w800-rw";
+                      e.currentTarget.srcset = "";
+                      e.currentTarget.src = "/media/plans/plan_premium.jpg";
                     }}
-                    referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#17120D] via-[#17120D]/40 to-transparent" />
                   <span className="absolute top-4 left-4 px-3.5 py-1 bg-[#FECD40]/20 backdrop-blur-md border border-[#FECD40]/40 rounded-full text-xs font-bold uppercase tracking-wider text-[#FECD40]">
@@ -884,9 +884,9 @@ export default function App() {
                     width={400}
                     height={210}
                     onError={(e) => {
-                      e.currentTarget.src = "https://lh3.googleusercontent.com/d/1LyaJ_Hg1eaZxZPfLS7cnq33C1vq-zY1q=w800-rw";
+                      e.currentTarget.srcset = "";
+                      e.currentTarget.src = "/media/plans/plan_vip.jpg";
                     }}
-                    referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#17120D] via-[#17120D]/40 to-transparent" />
                   <span className="absolute top-4 left-4 px-3.5 py-1 bg-[#FECD40] text-[#0A0705] rounded-full text-xs font-extrabold uppercase tracking-wider shadow-lg">
@@ -1060,17 +1060,17 @@ export default function App() {
                 aria-label={`Ver imagem ${c.id}`}
               >
                 <img 
-                  src={`https://lh3.googleusercontent.com/d/${c.driveId}=w400-rw`}
-                  srcSet={`https://lh3.googleusercontent.com/d/${c.driveId}=w400-rw 400w, https://lh3.googleusercontent.com/d/${c.driveId}=w800-rw 800w`}
+                  src={c.optImg}
+                  srcSet={`${c.optImg} 400w, ${c.img} 800w`}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   width={350}
                   height={450}
-                  alt={`Trabalho ${c.id}`} 
+                  alt={`Trabalho ${c.id} - ${c.title}`} 
                   loading="lazy" 
                   decoding="async"
-                  referrerPolicy="no-referrer"
                   onError={(e) => {
-                    e.currentTarget.src = c.optImg;
+                    e.currentTarget.srcset = "";
+                    e.currentTarget.src = c.img;
                   }}
                 />
               </button>
@@ -1106,15 +1106,15 @@ export default function App() {
 
           <figure className="lb-figure">
             <img 
-              src={`https://lh3.googleusercontent.com/d/${filteredCases[lightboxIndex].driveId}=w1200-rw`}
-              srcSet={`https://lh3.googleusercontent.com/d/${filteredCases[lightboxIndex].driveId}=w800-rw 800w, https://lh3.googleusercontent.com/d/${filteredCases[lightboxIndex].driveId}=w1200-rw 1200w`}
+              src={filteredCases[lightboxIndex].img}
+              srcSet={`${filteredCases[lightboxIndex].optImg} 800w, ${filteredCases[lightboxIndex].img} 1200w`}
               sizes="(max-width: 768px) 100vw, 90vw"
-              alt={`Trabalho ${filteredCases[lightboxIndex].id}`} 
+              alt={`Trabalho ${filteredCases[lightboxIndex].id} - ${filteredCases[lightboxIndex].title}`} 
               decoding="async"
               fetchPriority="high"
-              referrerPolicy="no-referrer"
               onError={(e) => {
-                e.currentTarget.src = filteredCases[lightboxIndex].img;
+                e.currentTarget.srcset = "";
+                e.currentTarget.src = filteredCases[lightboxIndex].optImg;
               }}
             />
           </figure>

@@ -5,6 +5,7 @@ interface Barber {
   id: number;
   name: string;
   driveId: string;
+  img: string;
   fallbackImg: string;
 }
 
@@ -13,24 +14,28 @@ const BARBERS: Barber[] = [
     id: 1,
     name: 'Pedrinho',
     driveId: '12Tw2dSLqMmY0rH2gMpjEPLkwklFmlKAw',
+    img: '/media/barbers/pedrinho.jpg',
     fallbackImg: '/media/barbers/pedrinho.jpg'
   },
   {
     id: 2,
     name: 'Juninho',
     driveId: '1jGHttAy456zREuEy77BTNtVfpbunZei1',
+    img: '/media/barbers/juninho.jpg',
     fallbackImg: '/media/barbers/juninho.jpg'
   },
   {
     id: 3,
     name: 'Pablo',
     driveId: '1JBcVy75hMB-qBVh6OsDa6ghijJxdEkMZ',
+    img: '/media/barbers/pablo.jpg',
     fallbackImg: '/media/barbers/pablo.jpg'
   },
   {
     id: 4,
     name: 'Guga',
     driveId: '1M-Vzii85DBv51_q9G4sno6xDdXARisiO',
+    img: '/media/barbers/guga.jpg',
     fallbackImg: '/media/barbers/guga.jpg'
   }
 ];
@@ -146,17 +151,15 @@ export function BarbersCarousel({ onSelectBarber }: BarbersCarouselProps) {
                   {/* Large Portrait Image Container - 520px height on PC */}
                   <div className="relative w-full h-[500px] lg:h-[540px] overflow-hidden bg-[#0A0705]">
                     <img
-                      src={`https://lh3.googleusercontent.com/d/${barber.driveId}=w800-rw`}
-                      srcSet={`https://lh3.googleusercontent.com/d/${barber.driveId}=w400-rw 400w, https://lh3.googleusercontent.com/d/${barber.driveId}=w800-rw 800w, https://lh3.googleusercontent.com/d/${barber.driveId}=w1200-rw 1200w`}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                      src={barber.img}
                       alt={`Foto do barbeiro ${barber.name}`}
                       className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
                       width={400}
                       height={540}
-                      referrerPolicy="no-referrer"
                       onError={(e) => {
+                        e.currentTarget.srcset = "";
                         e.currentTarget.src = barber.fallbackImg;
                       }}
                     />
@@ -200,17 +203,15 @@ export function BarbersCarousel({ onSelectBarber }: BarbersCarouselProps) {
                   >
                     <div className="relative w-full h-[480px] sm:h-[520px] overflow-hidden">
                       <img
-                        src={`https://lh3.googleusercontent.com/d/${barber.driveId}=w800-rw`}
-                        srcSet={`https://lh3.googleusercontent.com/d/${barber.driveId}=w400-rw 400w, https://lh3.googleusercontent.com/d/${barber.driveId}=w800-rw 800w`}
-                        sizes="(max-width: 640px) 100vw, 400px"
+                        src={barber.img}
                         alt={`Foto do barbeiro ${barber.name}`}
                         className="w-full h-full object-cover object-top"
                         loading="lazy"
                         decoding="async"
                         width={400}
                         height={520}
-                        referrerPolicy="no-referrer"
                         onError={(e) => {
+                          e.currentTarget.srcset = "";
                           e.currentTarget.src = barber.fallbackImg;
                         }}
                       />

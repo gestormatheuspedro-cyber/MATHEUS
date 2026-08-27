@@ -97,8 +97,8 @@ export function FloatingWhatsApp({
         href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(customMessage)}`}
         onClick={handleOpenWhatsApp}
         className="wa-float-label"
-        aria-hidden="true"
-        tabIndex={-1}
+        aria-label="Falar no WhatsApp e consultar horários disponíveis"
+        title="Agende seu corte na Pena Branca Barbearia"
       >
         <div className="wa-label-header">
           <span className={`wa-status-dot ${isOpen ? '' : 'is-offline'}`} />
@@ -110,15 +110,11 @@ export function FloatingWhatsApp({
           {isHovered ? (
             <span className="wa-text-glow">Agende seu horário 💈</span>
           ) : (
-            <span>Agende seu corte</span>
+            <span>Horários Disponíveis</span>
           )}
         </div>
         <div className="wa-label-sub">
-          {isOpen ? (
-            <span>Barba • Navalha • Cabelo</span>
-          ) : (
-            <span>Ter-Sex 09h-20h • Sáb 08h-18h</span>
-          )}
+          <span>Ter-Sex 09h-20h • Sáb 08h-18h</span>
         </div>
       </a>
 

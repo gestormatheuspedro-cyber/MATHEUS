@@ -733,14 +733,14 @@ export default function App() {
           {/* 3 PLANS SHOWCASE GRID (PC & MOBILE) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-10">
             
-            {/* PLANO CLÁSSICO */}
+            {/* PLANO CLÁSSICO 1 */}
             <div className="group relative bg-[#17120D] border border-white/10 hover:border-[#FECD40]/60 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 flex flex-direction flex-col justify-between hover:-translate-y-1">
               <div>
                 {/* Image Header */}
                 <div className="relative w-full h-52 overflow-hidden bg-[#0A0705]">
                   <img 
-                    src="https://lh3.googleusercontent.com/d/1FkrQjvwnOYX193Z6WnmsP4r4QHe97fxN=w800-rw" 
-                    alt="Plano Clássico Pena Branca" 
+                    src="https://lh3.googleusercontent.com/d/1eIb2x6eA_OWooLB5BeDAX9dCVrb3YnOO=w800-rw" 
+                    alt="Plano Clássico 1 Pena Branca" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
@@ -761,7 +761,7 @@ export default function App() {
                 {/* Body & Price */}
                 <div className="p-6 sm:p-7 pt-2">
                   <h3 className="font-['Anton'] text-2xl sm:text-3xl uppercase tracking-wide text-white group-hover:text-[#FECD40] transition-colors">
-                    Plano Clássico
+                    Plano Clássico 1
                   </h3>
                   
                   <div className="mt-3 flex items-baseline gap-1.5">
@@ -771,21 +771,21 @@ export default function App() {
                   </div>
 
                   <p className="mt-3 text-sm text-white/70 leading-relaxed border-b border-white/10 pb-4">
-                    Ideal para quem gosta do cabelo sempre renovado e alinhado a cada semana.
+                    Com o Plano Clássico 1, você garante 2 cortes + 2 barbas, 2 extras inclusos e ainda aproveita os benefícios do clube, como horário agendado, desconto em produtos e sorteios exclusivos.
                   </p>
 
                   <ul className="mt-5 space-y-3 text-sm text-white/90">
                     <li className="flex items-center gap-2.5">
                       <CheckCircle2 className="w-5 h-5 text-[#FECD40] flex-none" />
-                      <span className="font-bold text-white">4 Cortes de Cabelo</span> no mês
+                      <span className="font-bold text-white">2 Cortes + 2 Barbas</span> no mês
                     </li>
                     <li className="flex items-center gap-2.5">
                       <CheckCircle2 className="w-5 h-5 text-[#FECD40] flex-none" />
-                      <span>Atendimento com hora marcada</span>
+                      <span className="font-bold text-white">2 Extras inclusos</span>
                     </li>
                     <li className="flex items-center gap-2.5">
                       <CheckCircle2 className="w-5 h-5 text-[#FECD40] flex-none" />
-                      <span>Visual alinhado o mês inteiro</span>
+                      <span>Horário agendado, descontos e sorteios exclusivos</span>
                     </li>
                   </ul>
                 </div>
@@ -794,11 +794,11 @@ export default function App() {
               {/* Action Button */}
               <div className="p-6 sm:p-7 pt-0">
                 <button 
-                  onClick={() => handleDirectWhatsApp('Assinatura - Plano Clássico (R$ 160)')}
+                  onClick={() => handleDirectWhatsApp('Assinatura - Plano Clássico 1 (R$ 160)')}
                   className="w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-[#FECD40] text-white hover:text-[#0A0705] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 border border-white/15 hover:border-[#FECD40]"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Assinar Plano Clássico</span>
+                  <span>Assinar Plano Clássico 1</span>
                 </button>
               </div>
             </div>

@@ -14,28 +14,28 @@ const BARBERS: Barber[] = [
     id: 1,
     name: 'Pedrinho',
     driveId: '12Tw2dSLqMmY0rH2gMpjEPLkwklFmlKAw',
-    img: '/media/barbers/pedrinho.jpg',
+    img: 'https://lh3.googleusercontent.com/d/12Tw2dSLqMmY0rH2gMpjEPLkwklFmlKAw=w800-rw',
     fallbackImg: '/media/barbers/pedrinho.jpg'
   },
   {
     id: 2,
     name: 'Juninho',
     driveId: '1jGHttAy456zREuEy77BTNtVfpbunZei1',
-    img: '/media/barbers/juninho.jpg',
+    img: 'https://lh3.googleusercontent.com/d/1jGHttAy456zREuEy77BTNtVfpbunZei1=w800-rw',
     fallbackImg: '/media/barbers/juninho.jpg'
   },
   {
     id: 3,
     name: 'Pablo',
     driveId: '1JBcVy75hMB-qBVh6OsDa6ghijJxdEkMZ',
-    img: '/media/barbers/pablo.jpg',
+    img: 'https://lh3.googleusercontent.com/d/1JBcVy75hMB-qBVh6OsDa6ghijJxdEkMZ=w800-rw',
     fallbackImg: '/media/barbers/pablo.jpg'
   },
   {
     id: 4,
     name: 'Guga',
     driveId: '1M-Vzii85DBv51_q9G4sno6xDdXARisiO',
-    img: '/media/barbers/guga.jpg',
+    img: 'https://lh3.googleusercontent.com/d/1M-Vzii85DBv51_q9G4sno6xDdXARisiO=w800-rw',
     fallbackImg: '/media/barbers/guga.jpg'
   }
 ];
@@ -156,6 +156,7 @@ export function BarbersCarousel({ onSelectBarber }: BarbersCarouselProps) {
                       className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
+                      referrerPolicy="no-referrer"
                       width={400}
                       height={540}
                       onError={(e) => {
@@ -208,6 +209,7 @@ export function BarbersCarousel({ onSelectBarber }: BarbersCarouselProps) {
                         className="w-full h-full object-cover object-top"
                         loading="lazy"
                         decoding="async"
+                        referrerPolicy="no-referrer"
                         width={400}
                         height={520}
                         onError={(e) => {

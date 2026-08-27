@@ -454,12 +454,13 @@ export default function App() {
       <section className="hero is-loaded" id="home">
         <div className="hero-media">
           <img 
-            src="/media/hero-bg.jpg" 
-            srcSet="/media/opt/barbeiro-chefe-900.jpg 900w, /media/hero-bg.jpg 1200w"
+            src="https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w1200-rw" 
+            srcSet="https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w400-rw 400w, https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w800-rw 800w, https://lh3.googleusercontent.com/d/1kmArMjit7taTBu060U26RPeCmGQTFhrr=w1200-rw 1200w"
             sizes="(max-width: 768px) 100vw, 50vw"
             width={1200}
             height={800}
             alt="Barbeiro chefe realizando um corte de cabelo na Pena Branca Barbearia" 
+            referrerPolicy="no-referrer"
             fetchPriority="high"
             decoding="sync"
             onError={(e) => {
@@ -738,11 +739,12 @@ export default function App() {
                 {/* Image Header */}
                 <div className="relative w-full h-52 overflow-hidden bg-[#0A0705]">
                   <img 
-                    src="/media/plans/plan_classico.jpg" 
+                    src="https://lh3.googleusercontent.com/d/1FkrQjvwnOYX193Z6WnmsP4r4QHe97fxN=w800-rw" 
                     alt="Plano Clássico Pena Branca" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
+                    referrerPolicy="no-referrer"
                     width={400}
                     height={210}
                     onError={(e) => {
@@ -807,11 +809,12 @@ export default function App() {
                 {/* Image Header */}
                 <div className="relative w-full h-52 overflow-hidden bg-[#0A0705]">
                   <img 
-                    src="/media/plans/plan_premium.jpg" 
+                    src="https://lh3.googleusercontent.com/d/1FkrQjvwnOYX193Z6WnmsP4r4QHe97fxN=w800-rw" 
                     alt="Plano Premium Pena Branca" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
+                    referrerPolicy="no-referrer"
                     width={400}
                     height={210}
                     onError={(e) => {
@@ -876,11 +879,12 @@ export default function App() {
                 {/* Image Header */}
                 <div className="relative w-full h-52 overflow-hidden bg-[#0A0705]">
                   <img 
-                    src="/media/plans/plan_vip.jpg" 
+                    src="https://lh3.googleusercontent.com/d/1LyaJ_Hg1eaZxZPfLS7cnq33C1vq-zY1q=w800-rw" 
                     alt="Plano VIP Pena Branca" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
+                    referrerPolicy="no-referrer"
                     width={400}
                     height={210}
                     onError={(e) => {
@@ -1060,17 +1064,18 @@ export default function App() {
                 aria-label={`Ver imagem ${c.id}`}
               >
                 <img 
-                  src={c.optImg}
-                  srcSet={`${c.optImg} 400w, ${c.img} 800w`}
+                  src={`https://lh3.googleusercontent.com/d/${c.driveId}=w400-rw`}
+                  srcSet={`https://lh3.googleusercontent.com/d/${c.driveId}=w400-rw 400w, https://lh3.googleusercontent.com/d/${c.driveId}=w800-rw 800w`}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   width={350}
                   height={450}
                   alt={`Trabalho ${c.id} - ${c.title}`} 
                   loading="lazy" 
                   decoding="async"
+                  referrerPolicy="no-referrer"
                   onError={(e) => {
                     e.currentTarget.srcset = "";
-                    e.currentTarget.src = c.img;
+                    e.currentTarget.src = c.optImg;
                   }}
                 />
               </button>
@@ -1106,12 +1111,13 @@ export default function App() {
 
           <figure className="lb-figure">
             <img 
-              src={filteredCases[lightboxIndex].img}
-              srcSet={`${filteredCases[lightboxIndex].optImg} 800w, ${filteredCases[lightboxIndex].img} 1200w`}
+              src={`https://lh3.googleusercontent.com/d/${filteredCases[lightboxIndex].driveId}=w1200-rw`}
+              srcSet={`https://lh3.googleusercontent.com/d/${filteredCases[lightboxIndex].driveId}=w800-rw 800w, https://lh3.googleusercontent.com/d/${filteredCases[lightboxIndex].driveId}=w1200-rw 1200w`}
               sizes="(max-width: 768px) 100vw, 90vw"
               alt={`Trabalho ${filteredCases[lightboxIndex].id} - ${filteredCases[lightboxIndex].title}`} 
               decoding="async"
               fetchPriority="high"
+              referrerPolicy="no-referrer"
               onError={(e) => {
                 e.currentTarget.srcset = "";
                 e.currentTarget.src = filteredCases[lightboxIndex].optImg;
